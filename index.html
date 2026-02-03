@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bari’s Café ☕</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#f6efe9, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      max-width: 360px;
+      width: 92%;
+      animation: fadeIn 0.6s ease;
+    }
+
+    h1 {
+      color: #9c5c50;
+      font-size: 20px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    button {
+      background: #9c5c50;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 24px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 6px 0;
+      width: 100%;
+      transition: transform 0.2s ease, background 0.2s ease;
+      animation: fadeUp 0.5s ease;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      background: #7f463c;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #555;
+      margin-top: 14px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .discount {
+      font-size: 24px;
+      color: #9c5c50;
+      font-weight: bold;
+      margin-top: 10px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1 id="question"></h1>
+  <div id="options"></div>
+  <div id="note" class="note"></div>
+</div>
+
+<script>
+  const steps = [
+    {
+      q: "What brings you to Bari’s Café today? ☕",
+      options: [
+        "Good food that lifts the mood 😋",
+        "A place to relax, talk, and unwind 🫶",
+        "Honestly… just to pull Shree’s leg 😄"
+      ],
+      note: "Sounds about right 😌 Bari’s Café is here for all of it."
+    },
+    {
+      q: "What’s the best thing to eat at Bari’s Café? 🍽️",
+      options: [
+        "Pizzas that disappear too fast 🍕",
+        "Thai green curry that comforts your soul 🍛",
+        "Chinese that makes you order extra 🥡",
+        "Chai & coffee you keep coming back for ☕"
+      ],
+      note: "Oops… trick question 😄 Everything is great at Bari’s Café 💛"
+    },
+    {
+      q: "What’s the best plan after a long day? 🌿",
+      options: [
+        "Walk to Bari’s Café and slow things down ☕",
+        "Run to Bari’s Café because cravings don’t wait 🏃‍♂️",
+        "Run to Bari’s Café and enjoy a 10% discount 😎"
+      ],
+      note: "We like how you think 😉"
+    },
+    {
+      q: "We’re planning a Craft Corner every Sunday 🎨 What do you think?",
+      options: [
+        "Sounds interesting — I’d love to try it 🎨",
+        "Not really my thing, but nice idea 🙂",
+        "Looking forward to it already ✨"
+      ],
+      note: "Thank you for sharing 💛 We’re always trying to make Bari’s Café more special."
+    }
+  ];
+
+  let current = 0;
+
+  function loadStep() {
+    const step = steps[current];
+    document.getElementById("question").innerText = step.q;
+    document.getElementById("note").innerText = "";
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    step.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => nextStep(step.note);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function nextStep(noteText) {
+    document.getElementById("note").innerText = noteText;
+    setTimeout(() => {
+      current++;
+      if (current < steps.length) {
+        loadStep();
+      } else {
+        showFinal();
+      }
+    }, 1200);
+  }
+
+  function showFinal() {
+    document.getElementById("question").innerText =
+      "Yay! We’re happy to host you at Bari’s Café ☕";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("note").innerHTML =
+      "<div class='discount'>🎉 10% OFF 🎉</div>" +
+      "Show this screen at the counter to redeem 💛";
+  }
+
+  loadStep();
+</script>
+
+</body>
+</html>
